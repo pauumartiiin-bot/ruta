@@ -1,0 +1,22 @@
+name: Pruebas
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        zona: [UTC, Europe/Madrid, America/Los_Angeles]   # la hora de la máquina no puede cambiar el resultado
+    env:
+      TZ: ${{ matrix.zona }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

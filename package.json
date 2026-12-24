@@ -1,0 +1,6 @@
+{
+  "name": "ruta",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "probar": "node tests/servidor.js", "evaluar": "node --env-file=.env tests/voz/evaluar.js", "grabar": "node --env-file=.env tests/voz/grabar.js" }
+}

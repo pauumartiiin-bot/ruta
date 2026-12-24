@@ -1,0 +1,9 @@
+# Nada personal en el repositorio
+.env
+*.local.*
+datos_reales/
+*.xlsx
+*.csv
+.claude/
+para_pegar/
+propuestas/

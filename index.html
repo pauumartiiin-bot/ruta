@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Tu plan, tu turno y tu calendario en una pantalla: qué toca ahora y cuánto tiempo libre tienes de verdad. Demostración con datos inventados.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef3f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ruta">
+<title>Ruta</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<!-- ?v= sube en cada publicación, aquí y en los import de app.js: así el móvil no mezcla archivos viejos y nuevos -->
+<script src="tema.js?v=1"></script>
+<link rel="stylesheet" href="estilos.css?v=1">
+</head>
+<body>
+<div class="cielo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<svg width="0" height="0" class="iconos" aria-hidden="true"><defs>
+  <symbol id="i-hoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-ruta" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5H15a3.2 3.2 0 0 0 0-6.5H9a3.2 3.2 0 0 1 0-6.5h6.5"/></symbol>
+  <symbol id="i-frentes" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-actualizar" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.300M19.5 3.5v4h-4"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-antes" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-despues" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+</defs></svg>
+
+<header class="cabecera">
+  <h1 id="titulo">Ruta</h1>
+  <div class="mandos">
+    <button type="button" id="actualizar" aria-label="Actualizar" title="Actualizar" hidden><svg><use href="#i-actualizar"/></svg></button>
+    <button type="button" id="tema"><svg class="luna"><use href="#i-luna"/></svg><svg class="sol"><use href="#i-hoy"/></svg></button>
+    <button type="button" id="ajustes" aria-label="Ajustes" title="Ajustes" hidden><svg><use href="#i-ajustes"/></svg></button>
+  </div>
+</header>
+<p id="estado" class="menor" role="status"></p>
+<section id="presentacion" aria-labelledby="presentacion-titulo" hidden>
+  <h2 id="presentacion-titulo">Qué toca ahora y cuánto tiempo libre tienes de verdad</h2>
+  <p>Ruta junta tu plan a largo plazo, tu turno de trabajo y tu calendario. Esto es una demostración: una persona inventada que trabaja en un hospital y prepara una oposición. Toca lo que quieras, no se guarda nada.</p>
+</section>
+<main id="pantalla" tabindex="-1"></main>
+
+<form id="entrada" aria-label="Entrar" novalidate hidden>
+  <p>Escribe la dirección de tu Apps Script y tu clave para leer tu hoja y tu calendario. Se guardan solo en este dispositivo.</p>
+  <div id="caja-direccion">
+    <label for="direccion">Dirección de Apps Script</label>
+    <input id="direccion" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/…/exec">
+  </div>
+  <label for="clave">Clave de acceso</label>
+  <input id="clave" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+  <label class="ver"><input id="ver-clave" type="checkbox"> Ver la clave</label>
+  <button type="submit" class="principal">Entrar</button>
+  <a class="boton" href="?demo">Ver la demostración</a>
+</form>
+
+<dialog id="ficha" aria-labelledby="ficha-nombre">
+  <form id="ficha-form" novalidate>
+    <h2 id="ficha-nombre"></h2>
+    <p id="ficha-nota" class="menor"></p>
+    <fieldset id="ficha-campos">
+      <label>Qué <input id="ev-titulo" type="text" maxlength="200" autocomplete="off" enterkeyhint="done"></label>
+      <label class="ver"><input id="ev-entero" type="checkbox"> Todo el día</label>
+      <div class="dos">
+        <label>Día <input id="ev-fecha" type="date"></label>
+        <label id="ev-caja-hasta">Hasta <input id="ev-hasta" type="date"></label>
+      </div>
+      <div class="dos" id="ev-caja-horas">
+        <label>Empieza <input id="ev-inicio" type="time"></label>
+        <label>Acaba <input id="ev-fin" type="time"></label>
+      </div>
+    </fieldset>
+    <p id="ficha-aviso" role="status"></p>
+    <button type="submit" id="ficha-guardar" class="principal">Guardar</button>
+    <div class="dos">
+      <button type="button" id="ficha-cerrar" class="suave">Cancelar</button>
+      <button type="button" id="ficha-borrar" class="suave tarde">Borrar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="hoja" aria-labelledby="hoja-titulo">
+  <div class="hoja-cabeza"><h2 id="hoja-titulo"></h2><button type="button" id="hoja-cerrar" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button></div>
+  <div id="hoja-dentro"></div>
+</dialog>
+
+<dialog id="voz" aria-labelledby="voz-titulo">
+  <h2 id="voz-titulo"></h2>
+  <p id="voz-frase" class="menor"></p>
+  <p id="voz-texto" role="status"></p>
+  <div id="voz-opciones"></div>
+  <button type="button" id="voz-seguir" class="principal"></button>
+  <button type="button" id="voz-cerrar" class="suave">Cancelar</button>
+</dialog>
+
+<div id="aviso" role="status" hidden>
+  <p id="aviso-texto"></p>
+  <button type="button" id="deshacer">Deshacer</button>
+  <button type="button" id="cerrar-aviso" aria-label="Quitar este aviso">
+    <svg><use href="#i-cerrar"/></svg>
+  </button>
+</div>
+
+<nav id="barra" aria-label="Pantallas" hidden>
+  <a href="#hoy"><svg><use href="#i-hoy"/></svg>Hoy</a>
+  <a href="#calendario"><svg><use href="#i-calendario"/></svg>Calendario</a>
+  <button type="button" id="micro" aria-label="Dictar"><svg><use href="#i-micro"/></svg></button>
+  <a href="#ruta"><svg><use href="#i-ruta"/></svg>Ruta</a>
+  <a href="#frentes"><svg><use href="#i-frentes"/></svg>Frentes</a>
+</nav>
+<noscript>Esta página necesita JavaScript.</noscript>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

@@ -85,6 +85,9 @@ Las filas de Tareas y de Hitos **no** están ordenadas por fecha, y hay tareas s
 | 25 dic 2026 | Otros nombres de frentes en los ejemplos del prompt y en las frases | 28 de 30 | 14 de 15 |
 | 25 dic 2026 | El mismo prompt, tres veces más (entre paréntesis, con `corregirDias()`) | 89 de 90 (90) | 42 de 45 (45) |
 
+Grupo «confirmar» (30 frases, `npm run evaluar -- confirmar`), 25 dic 2026: 86 de 90 en tres pasadas (29, 29 y 28), igual con la regla. No se corrige nada mirando estas frases sin escribir otras nuevas para medirlo.
+
 - Una medida no basta para comparar prompts: el modelo no contesta siempre igual. Medir cada uno tres veces, alternando.
-- `corregirDias()` se escribió viendo los fallos de estas frases. Para confirmarla hacen falta frases nuevas.
+- `corregirDias()` se escribió viendo los fallos de los dos primeros grupos. En el tercero ese fallo no apareció: ni confirmada ni desmentida.
+- Fallos conocidos: «que la cena del jueves sea a las diez» devuelve además título y fecha (puede cambiar el nombre de la cita), y a veces un día de la semana sale siete días tarde.
 - Unos 3,3 s y 0,0003 $ por frase. El 23 dic era alrededor de 1 s; no se sabe la causa, pero no es el prompt: el anterior tarda lo mismo.

@@ -30,6 +30,13 @@ test('hechas y aplazadas no salen en «Hoy» aunque estén vencidas', () => {
   assert.deepEqual(v, { atrasadas: [], vencenHoy: [], siguiente: null });
 });
 
+test('una descartada se trata como una aplazada: ni pendiente, ni en el avance, ni en el camino, ni en su frente', () => {
+  const con = (estado) => ({ tareas: [t('A', '2026-12-01', { estado }), t('B', '2027-01-05', { estado: 'Hecha' })], hitos: [] });
+  const ver = (d) => JSON.stringify([r.vistaHoy(d, HOY), r.vistaFrentes(d, HOY), r.camino(d, HOY)]).replaceAll('Descartada', 'Aplazada');
+  assert.deepEqual(ver(con('Descartada')), ver(con('Aplazada')));
+  assert.deepEqual(r.avance(con('Descartada').tareas), { hechas: 1, total: 1 });
+  assert.deepEqual(r.vistaHoy(con('Descartada'), HOY).atrasadas, []);
+});
 test('el avance no cuenta las aplazadas y no divide por cero', () => {
   assert.deepEqual(r.avance([t('A', null, { estado: 'Hecha' }), t('B', null), t('C', null, { estado: 'Aplazada' })]), { hechas: 1, total: 2 });
   assert.deepEqual(r.avance([]), { hechas: 0, total: 0 });

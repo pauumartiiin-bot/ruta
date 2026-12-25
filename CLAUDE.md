@@ -25,6 +25,8 @@ Web app para el móvil que junta un plan a largo plazo, el turno de trabajo y el
 | Horario | Semana normal: jornada, horas, horas de estudio, hora tope y minutos hasta casa | La persona |
 | Sesiones | Tiempo dedicado: fecha, frente, minutos y tarea | La app |
 
+Estados: Pendiente, En curso, Hecha, Aplazada y Descartada. Las dos últimas no están pendientes ni cuentan en el avance (`apartada()`). La lista está en `ESTADOS_` (`Codigo.gs`): cambiarla obliga a publicar otra versión en Apps Script.
+
 Las filas de Tareas y de Hitos **no** están ordenadas por fecha, y hay tareas sin fecha.
 
 ## Turnos y estudio en el calendario

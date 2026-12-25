@@ -27,14 +27,16 @@ export function hoyEnMadrid(ahora = new Date()) {
 export const diasEntre = (desde, hasta) => Math.round((ms(hasta) - ms(desde)) / DIA);
 
 export const abierta = (t) => t.estado === 'Pendiente' || t.estado === 'En curso';
+/** Aplazada (quizá más adelante) o descartada (ya no se hará): no está pendiente ni cuenta en el avance. */
+export const apartada = (t) => t.estado === 'Aplazada' || t.estado === 'Descartada';
 
 // Por fecha límite; las que no tienen, al final; a igualdad, por ID.
 const porLimite = (a, b) =>
   (a.limite || '9999').localeCompare(b.limite || '9999') || a.id.localeCompare(b.id, 'es', { numeric: true });
 
-/** Hechas sobre el total. Las aplazadas no cuentan en el total. */
+/** Hechas sobre el total. Las aplazadas y las descartadas no cuentan en el total. */
 export function avance(tareas) {
-  const cuentan = tareas.filter((t) => t.estado !== 'Aplazada');
+  const cuentan = tareas.filter((t) => !apartada(t));
   return { hechas: cuentan.filter((t) => t.estado === 'Hecha').length, total: cuentan.length };
 }
 
@@ -71,7 +73,7 @@ export function camino({ tareas, hitos }, hoy) {
   const orden = (fecha, n) => aDia(fecha) * 4 + n;   // el mismo día: empieza la fase, hoy, las tareas y el hito
   const conFecha = hitos.filter((h) => h.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
   const proximo = conFecha.find((h) => h.fecha >= hoy) || null;
-  const datadas = tareas.filter((t) => t.limite && t.estado !== 'Aplazada').sort(porLimite);
+  const datadas = tareas.filter((t) => t.limite && !apartada(t)).sort(porLimite);
   const paradas = [
     ...fases({ tareas }).map((f) => ({ tipo: 'fase', clave: f.empieza ? orden(f.empieza, 0) : Infinity, ...f })),
     { tipo: 'hoy', clave: orden(hoy, 1), fecha: hoy },
@@ -96,7 +98,7 @@ const ORDEN_ESTADO = ['retraso', 'marcha', 'espera', 'conseguido'];
  */
 export function vistaFrentes({ tareas }, hoy) {
   return [...new Set(tareas.map((t) => t.frente))].map((frente) => {
-    const suyas = tareas.filter((t) => t.frente === frente && t.estado !== 'Aplazada');
+    const suyas = tareas.filter((t) => t.frente === frente && !apartada(t));
     const abiertas = suyas.filter(abierta).sort(porLimite), cerradas = suyas.filter((t) => !abierta(t)).sort(porLimite);
     const atrasadas = abiertas.filter((t) => t.limite && t.limite < hoy).length;
     const empieza = abiertas.map((t) => t.empieza).filter(Boolean).sort()[0] || null;

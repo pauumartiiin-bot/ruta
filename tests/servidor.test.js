@@ -84,6 +84,14 @@ test('marcar una tarea cambia solo esa celda, y se puede deshacer y repetir', ()
   assert.equal(foto(m), antes);
   assert.equal(m.cerrojo.abierto, 0);
 });
+test('el servidor lee cada estado como está en la hoja, sin avisos, y avisa de los que no conoce', () => {
+  const leer = (estado) => montar(HOY, (d) => { d.tareas[4].estado = estado; }).pedir('leer', { desde: HOY, hasta: HOY });
+  for (const estado of ['Pendiente', 'En curso', 'Hecha', 'Aplazada', 'Descartada']) {
+    const v = leer(estado);
+    assert.deepEqual([v.tareas[4].estado, v.avisos], [estado, []], estado);
+  }
+  assert.match(leer('Cancelada').avisos.join(), /no reconocido/);
+});
 test('marcar: no pisa un cambio hecho en la hoja ni escribe si el ID no está o se repite', () => {
   const m = montar(HOY, (d) => { d.tareas[7].id = 'X07'; });
   const antes = foto(m);

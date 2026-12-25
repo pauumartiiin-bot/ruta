@@ -9,7 +9,7 @@
  */
 
 const MADRID_ = 'Europe/Madrid';
-const ESTADOS_ = ['Pendiente', 'En curso', 'Hecha', 'Aplazada'];
+const ESTADOS_ = ['Pendiente', 'En curso', 'Hecha', 'Aplazada', 'Descartada'];
 const MAX_DIAS_ = 100;   // lo máximo de calendario que se lee de una vez
 
 const SIN_TITULO_ = '(sin título)';

@@ -9,6 +9,8 @@ Una hoja de cálculo de Google con estas tres pestañas y los títulos en la pri
 | Hitos | Hito, Fecha, Nota |
 | Horas | Etapa y una columna por cada bolsa de horas (por ejemplo, Temario y Test) |
 
+**Estado** puede ser Pendiente, En curso, Hecha, Aplazada (quizá más adelante) o Descartada (ya no se hará). Las dos últimas no salen como pendientes ni cuentan en el avance.
+
 En **Extensiones → Apps Script**, crea un archivo `Preparar`, pega `backend/Preparar.gs` y ejecuta `prepararHoja`. Crea las pestañas Horario, Sesiones y Frentes, y añade las columnas que faltan. No cambia ninguna celda que ya tenga algo, y si algo falla lo deshace.
 
 Después, rellena:

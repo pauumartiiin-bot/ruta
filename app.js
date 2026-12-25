@@ -862,7 +862,8 @@ async function dictar(esta, blob) {
     const r = await pedir('dictar', { audio: await aBase64(blob), mime: esta.mime, frentes });
     frase = r.texto;
     // Si habla de un día que no está leído (dentro de dos meses, por ejemplo), se lee antes de buscar.
-    const dia = r.datos.busca_fecha || (r.datos.accion === 'turno' ? r.datos.fecha : '');
+    const i = R.corregirDias(r.datos, frase, hoyMadrid());
+    const dia = i.busca_fecha || (i.accion === 'turno' ? i.fecha : '');
     const tramo = R.aDia(dia) === null ? datos : await tramoPara(dia);
     if (voz !== esta) return;
     ensenar(R.propuestaDeVoz(r.datos, frase, { ...datos, eventos: tramo.eventos, festivos: tramo.festivos }, hoyMadrid()), frase);

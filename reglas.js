@@ -512,6 +512,23 @@ function conCambios(e, i) {
   return n;
 }
 
+const NOMBRES_DIA = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
+
+/**
+ * «Borra la cena del sábado» es el sábado que viene, pero a veces el modelo contesta el que ya pasó. Al añadir, cambiar o borrar,
+ * si la frase nombra ese día de la semana y no habla del pasado, la fecha pasa a la semana siguiente. Lo ya hecho (horas y tareas) no se toca.
+ */
+export function corregirDias(i, frase, hoy) {
+  if (!['crear', 'turno', 'cambiar', 'borrar'].includes(i.accion)) return i;
+  const t = sinTildes(frase).replace(/\bpasado manana\b/g, '');
+  if (/\b(pasad[oa]|ultim[oa]|ayer|anteayer|anoche)\b/.test(t)) return i;
+  const mover = (f) => {
+    const n = fechaValida(f) ? diasEntre(f, hoy) : 0;
+    return n >= 1 && n <= 7 && new RegExp(`\\b${NOMBRES_DIA[diaSemana(f)]}\\b`).test(t) ? sumarDias(f, 7) : f;
+  };
+  return { ...i, fecha: mover(i.fecha), fecha_fin: mover(i.fecha_fin), busca_fecha: mover(i.busca_fecha) };
+}
+
 /** Una respuesta grabada un día vale para otro igual de la semana: se mueven sus fechas las mismas semanas. Solo para la demostración. */
 export function moverRespuesta(datos, grabada, hoy) {
   const n = diasEntre(grabada, hoy);
@@ -526,7 +543,8 @@ export function moverRespuesta(datos, grabada, hoy) {
  *  { tipo: 'elegir', opciones: [{ texto, propuesta }] }     hay varios parecidos: elige la persona
  *  { tipo: 'nada', mensaje }                                no se ha entendido o no se encuentra
  */
-export function propuestaDeVoz(i, frase, datos, hoy) {
+export function propuestaDeVoz(dicho, frase, datos, hoy) {
+  const i = corregirDias(dicho, frase, hoy);
   const nada = (mensaje) => ({ tipo: 'nada', mensaje });
   const dudas = [];
   const avisarHora = (h) => { if (h && horaDudosa(frase)) dudas.push(`He entendido las ${h.replace(/^0/, '')}. Cámbialo si no es esa hora.`); };

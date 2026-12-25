@@ -210,6 +210,24 @@ test('cada día explica de dónde sale su hueco o por qué no se propone nada', 
   assert.match(R.porQue(lleno.dias[0]), /No falta una hora de nada/);
   assert.match(R.porQue(plano(R.semana(datos(), '2030-02-04', 1230)).dias[0]), /Queda menos de una hora/);
 });
+test('voz: un día de la semana que ya pasó es el próximo, salvo que la frase hable del pasado', () => {
+  const sabado = '2030-02-02', proximo = '2030-02-09';   // hoy es lunes 4
+  const dia = (x, frase) => { const r = R.corregirDias(dicho(x), frase, HOY_VOZ); return [r.busca_fecha, r.fecha]; };
+  assert.deepEqual(dia({ accion: 'borrar', busca_fecha: sabado }, 'Borra la cena del sábado'), [proximo, '']);
+  assert.deepEqual(dia({ accion: 'cambiar', busca_fecha: '2030-02-03', fecha: '2030-01-28' }, 'Pasa el gimnasio del domingo al lunes'), ['2030-02-10', HOY_VOZ]);
+  assert.deepEqual(dia({ accion: 'crear', fecha: sabado }, 'Pasado mañana no, mejor el sábado'), ['', proximo]);
+  for (const f of ['Borra la cena del sábado pasado', 'Borra la cena de ayer sábado', 'Borra la cena del día 2']) assert.deepEqual(dia({ accion: 'borrar', busca_fecha: sabado }, f), [sabado, ''], f);
+  for (const accion of ['horas', 'tarea']) assert.deepEqual(dia({ accion, fecha: sabado }, 'El sábado estudié una hora'), ['', sabado]);
+  assert.deepEqual(dia({ accion: 'borrar', busca_fecha: proximo }, 'Borra la cena del sábado'), [proximo, '']);
+  assert.equal(voz({ accion: 'borrar', busca: 'cena', busca_fecha: sabado }, 'borra la cena del sábado').evento.id, 'c1');
+});
+test('voz: la regla de los días arregla los tres fallos medidos y no estropea ninguna respuesta correcta', async () => {
+  const { FRASES, NUEVAS, HOY } = await import('./voz/frases.js');
+  for (const { frase, espera } of [...FRASES, ...NUEVAS]) { const e = dicho(espera); assert.deepEqual(R.corregirDias(e, frase, HOY), e, frase); }
+  const medidos = [['Mueve el estudio del temario del domingo al lunes a las siete de la tarde', '2026-12-20', '2026-12-21', '2026-12-27', '2026-12-28'],
+    ['Borra la cena del sábado', '2026-12-19', '', '2026-12-26', ''], ['El taller del martes mejor a las cinco', '2026-12-22', '', '2026-12-29', '']];
+  for (const [frase, busca_fecha, fecha, a, b] of medidos) { const r = R.corregirDias(dicho({ accion: 'cambiar', busca_fecha, fecha }), frase, HOY); assert.deepEqual([r.busca_fecha, r.fecha], [a, b], frase); }
+});
 test('una respuesta grabada se mueve al mismo día de otra semana, y lo vacío sigue vacío', () => {
   assert.deepEqual(R.moverRespuesta({ fecha: '2027-01-14', fecha_fin: '', busca_fecha: 'ayer', titulo: 'x' }, '2027-01-11', '2030-02-04'), { fecha: '2030-02-07', fecha_fin: '', busca_fecha: 'ayer', titulo: 'x' });
 });

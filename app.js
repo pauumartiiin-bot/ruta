@@ -1,7 +1,7 @@
 /* global tema */
 // Pantallas de «Ruta». Las reglas están en reglas.js; aquí se pide, se guarda la última lectura, se pinta y se envían los cambios.
-import * as R from './reglas.js?v=1';
-import { paisaje } from './paisaje.js?v=1';
+import * as R from './reglas.js?v=2';
+import { paisaje } from './paisaje.js?v=2';
 
 // En GitHub Pages todas las webs de una cuenta comparten almacenamiento: por eso las claves empiezan por «ruta_».
 const CLAVE = 'ruta_clave';
@@ -48,7 +48,7 @@ const DEMO = consulta.has('demo') || !(leer(CLAVE) || consulta.has('entrar'));
 
 async function pedir(accion, params = {}) {
   if (DEMO) {
-    const d = (await import('./datos_demo.js?v=1')).datosDemo(hoyMadrid());
+    const d = (await import('./datos_demo.js?v=2')).datosDemo(hoyMadrid());
     return accion === 'leer' ? d : accion === 'eventos' ? { eventos: d.eventos, festivos: d.festivos, ...params } : {};
   }
   const direccion = LOCAL ? '/api' : leer(URL_API);
@@ -824,7 +824,7 @@ async function grabar() {
  * desde ahí es lo mismo que con la voz: las reglas lo comprueban con lo que hay en pantalla y la persona confirma.
  */
 async function elegirFrase() {
-  const { GRABADAS } = await import('./voz_demo.js?v=1');
+  const { GRABADAS } = await import('./voz_demo.js?v=2');
   if (!GRABADAS.frases.length) return avisar('En la demostración todavía no se puede dictar.');
   const hoy = hoyMadrid();
   cuadroVoz({

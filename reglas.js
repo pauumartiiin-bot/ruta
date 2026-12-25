@@ -155,6 +155,7 @@ export function haceCuanto(iso, ahora = Date.now()) {
 
 const DIAS_SEMANA = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const MIN_HUECO = 30;         // un hueco más corto no cuenta
+const MIN_COMIDA = 60;        // lo que se deja para comer entre los dos turnos de una jornada partida
 const MIN_PROPUESTA = 60;     // no se propone nada más corto que esto
 const MAX_SEGUIDO = 180;      // lo máximo que se propone seguido de lo mismo
 /**
@@ -268,6 +269,7 @@ function trabajoNormal(fila) {
  * El turno sale del calendario si hay «LABORABLE»; si no, de la semana normal, salvo que sea festivo.
  * Los días de trabajo, los huecos van desde que llegas a casa (salida más los minutos de vuelta) hasta tu hora tope. Los días libres no llevan
  * reloj: cuentan las horas de estudio de ese día.
+ * Con jornada partida en el Horario cuenta también el descanso, quitando una hora para comer. Con «LABORABLE», no.
  */
 export function dia(fecha, horario, eventos, festivos, frentes = []) {
   const nombre = DIAS_SEMANA[diaSemana(fecha)];
@@ -308,9 +310,11 @@ export function dia(fecha, horario, eventos, festivos, frentes = []) {
     const vuelta = String(fila.vuelta == null ? '' : fila.vuelta).trim();
     if (!/^\d{1,3}$/.test(vuelta)) { d.falta = 'los minutos hasta casa'; return d; }
     const salida = Math.max(...normal.tramos.map((t) => t[1])), casa = salida + Number(vuelta);
-    d.cuenta = { salida: aHora(salida), vuelta: Number(vuelta), tope: aHora(tope) };
+    const [uno, dos] = turnos.length ? [] : normal.tramos;
+    const descanso = dos ? [uno[1] + MIN_COMIDA, dos[0]] : [0, 0];
+    d.cuenta = { salida: aHora(salida), vuelta: Number(vuelta), tope: aHora(tope), comida: descanso[1] - descanso[0] >= MIN_HUECO };
     const ocupados = citas.filter((e) => !e.todoElDia && !variosDias(e) && !e.libre).map((e) => [aMinutos(e.inicio), aMinutos(e.fin)]);
-    const huecos = casa < tope ? restarTramos([casa, tope], ocupados).filter(([a, b]) => b - a >= MIN_HUECO) : [];
+    const huecos = [descanso, [casa, tope]].filter(([a, b]) => a < b).flatMap((t) => restarTramos(t, ocupados)).filter(([a, b]) => b - a >= MIN_HUECO);
     d.huecos = huecos.map((h) => h.map(aHora));
     d.cabe = Math.min(estudio, huecos.reduce((s, [a, b]) => s + b - a, 0));
   }
@@ -453,6 +457,7 @@ export function porQue(d) {
   if (!d.huecos) partes.push(`Día sin trabajo: ${maximo}.`);
   else {
     partes.push(`Sales a las ${h(d.cuenta.salida)}, tardas ${duracionLarga(d.cuenta.vuelta)} en llegar a casa y paras a las ${h(d.cuenta.tope)}.`);
+    if (d.cuenta.comida) partes.push('Del descanso entre turnos se quita una hora para comer.');
     partes.push(d.huecos.length ? `Quitando las citas, queda libre de ${d.huecos.map(([a, b]) => `${h(a)} a ${h(b)}`).join(' y de ')}, y ${maximo}.` : 'No queda ningún hueco de media hora o más.');
   }
   if (d.hecho) partes.push(`Ya has apuntado ${duracionLarga(d.hecho)}.`);

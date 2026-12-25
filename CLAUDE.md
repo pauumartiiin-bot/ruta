@@ -39,6 +39,7 @@ Las filas de Tareas y de Hitos **no** están ordenadas por fecha, y hay tareas s
 - La etapa es la última fila de Horas que ya ha empezado. Sin etapa no hay objetivos.
 - Solo se propone en días sin bloques «Estudio:», nunca en festivo, y de hoy solo cuenta lo que queda.
 - Los días libres no llevan reloj: cuentan sus horas de estudio.
+- Con jornada partida en el Horario cuenta el descanso, menos una hora para comer (`MIN_COMIDA`). Con dos «LABORABLE», no.
 - `porQue()` explica cada hueco. Si cambia una regla, cambia también la explicación.
 
 ## Dónde va cada cosa

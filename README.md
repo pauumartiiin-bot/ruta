@@ -67,7 +67,7 @@ HTML, CSS y JavaScript, sin dependencias ni compilación.
 ## Límites
 - Es para una persona por hoja: no hay registro ni cuentas.
 - El plan se crea y se edita en la hoja, no en la app.
-- No genera turnos rotativos: hay una semana normal y los días distintos se marcan en el calendario con «LABORABLE». Solo cuenta el hueco de después del trabajo, no el de antes.
+- No genera turnos rotativos: hay una semana normal y los días distintos se marcan en el calendario con «LABORABLE». Cuenta el hueco de después del trabajo y, con jornada partida, el descanso menos una hora para comer. No cuenta el de antes de entrar.
 - Funciona con la hora de España y en español.
 - Sin conexión enseña la última lectura, pero no guarda cambios.
 - La voz se ha medido con texto escrito, no con audio. La IA tarda unos 3 segundos por frase.

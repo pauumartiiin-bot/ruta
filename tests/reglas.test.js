@@ -56,6 +56,18 @@ test('LABORABLE sustituye a la semana normal, también con turno de mañana y ta
   assert.deepEqual(d.trabajo, [['10:00', '14:00'], ['16:00', '18:30']]);
   assert.deepEqual(d.huecos, [['19:30', '21:00']]);
 });
+test('jornada partida: cuenta el descanso, menos una hora para comer', () => {
+  const partida = (cambios) => con('Lunes', { jornada: 'Partida', entrada: '08:00', salida: '12:00', entradaTarde: '15:00', salidaTarde: '18:00', horasEstudio: '2', vuelta: '30', tope: '20:00', ...cambios });
+  const d = dia('2030-02-04', [], partida());
+  assert.deepEqual(d.huecos, [['13:00', '15:00'], ['18:30', '20:00']]);
+  assert.equal(d.cabe, 120);
+  assert.equal(dia('2030-02-04', [ev('2030-02-04', 'Estudio: test', '13:00', '15:00')], partida()).noCabe, false);
+  assert.deepEqual(dia('2030-02-04', [ev('2030-02-04', 'Médico', '13:00', '14:30')], partida()).huecos, [['14:30', '15:00'], ['18:30', '20:00']]);
+  assert.deepEqual(dia('2030-02-04', [], partida({ entradaTarde: '13:00' })).huecos, [['18:30', '20:00']]);   // solo da para comer
+  assert.deepEqual(dia('2030-02-04', [], partida({ tope: '18:30' })).huecos, [['13:00', '15:00']]);
+  assert.match(R.porQue({ ...d, hecho: 0, propuesta: [{}] }), /una hora para comer.*13:00 a 15:00 y de 18:30 a 20:00/);
+  assert.doesNotMatch(R.porQue({ ...dia('2030-02-04'), hecho: 0, propuesta: [{}] }), /comer/);
+});
 test('festivo: no se trabaja, salvo que haya LABORABLE', () => {
   assert.deepEqual(dia('2030-02-04', [], HORARIO, [{ fecha: '2030-02-04', nombre: 'Fiesta' }]).trabajo, []);
   assert.equal(dia('2030-02-04', [ev('2030-02-04', 'LABORABLE', '10:00', '14:00')], HORARIO, [{ fecha: '2030-02-04', nombre: 'Fiesta' }]).trabajo.length, 1);

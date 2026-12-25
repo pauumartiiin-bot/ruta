@@ -89,3 +89,6 @@ Para usarla con tu propia hoja: [PUBLICAR.md](PUBLICAR.md).
 - La dirección, la clave y la última lectura se guardan en el dispositivo. Apps Script solo guarda la huella (hash) de la clave.
 - Al dictar, el audio va a Groq y la frase a Claude. La agenda y las tareas no salen de Google y del móvil.
 - El script solo puede abrir su hoja, ver los calendarios y editar eventos. No toca eventos con invitados ni series enteras.
+
+## Licencia
+Solo consulta: puedes ver el código, usar la demostración y ejecutarla en tu equipo para evaluarla. Para reutilizarlo hace falta permiso. El texto completo está en [LICENSE](LICENSE).

@@ -4,6 +4,8 @@
 
 **[Abrir la demostración](https://pauumartiiin-bot.github.io/ruta/)**. Se abre directamente, sin registro. Los datos son inventados: una persona que trabaja en un hospital y prepara una oposición.
 
+**[Leer el caso](CASO.md)**: el problema, las decisiones, cómo se midió y qué aprendí, en dos minutos.
+
 | Hoy | Semana | Reparto propuesto | Ruta | Frentes |
 |---|---|---|---|---|
 | ![Pantalla Hoy: cuánto queda para el siguiente bloque y lo que queda de día](docs/hoy.jpg) | ![Semana con turnos, citas y estudio](docs/semana.jpg) | ![Reparto de horas de la semana, con la explicación de cada hueco](docs/reparto.jpg) | ![El plan dibujado como un camino](docs/ruta.jpg) | ![Un bloque por frente, que se llena según lo hecho](docs/frentes.jpg) |

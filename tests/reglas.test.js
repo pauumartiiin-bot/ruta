@@ -234,8 +234,10 @@ test('voz: un día de la semana que ya pasó es el próximo, salvo que la frase 
   assert.equal(voz({ accion: 'borrar', busca: 'cena', busca_fecha: sabado }, 'borra la cena del sábado').evento.id, 'c1');
 });
 test('voz: la regla de los días arregla los tres fallos medidos y no estropea ninguna respuesta correcta', async () => {
-  const { FRASES, NUEVAS, HOY } = await import('./voz/frases.js');
-  for (const { frase, espera } of [...FRASES, ...NUEVAS]) { const e = dicho(espera); assert.deepEqual(R.corregirDias(e, frase, HOY), e, frase); }
+  const { CONFIRMAR, FRASES, HOY_CONFIRMAR, NUEVAS, HOY } = await import('./voz/frases.js');
+  for (const [frases, hoy] of [[[...FRASES, ...NUEVAS], HOY], [CONFIRMAR, HOY_CONFIRMAR]]) {
+    for (const { frase, espera } of frases) { const e = dicho(espera); assert.deepEqual(R.corregirDias(e, frase, hoy), e, frase); }
+  }
   const medidos = [['Mueve el estudio del temario del domingo al lunes a las siete de la tarde', '2026-12-20', '2026-12-21', '2026-12-27', '2026-12-28'],
     ['Borra la cena del sábado', '2026-12-19', '', '2026-12-26', ''], ['El taller del martes mejor a las cinco', '2026-12-22', '', '2026-12-29', '']];
   for (const [frase, busca_fecha, fecha, a, b] of medidos) { const r = R.corregirDias(dicho({ accion: 'cambiar', busca_fecha, fecha }), frase, HOY); assert.deepEqual([r.busca_fecha, r.fecha], [a, b], frase); }

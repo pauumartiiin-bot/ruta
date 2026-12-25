@@ -6,6 +6,10 @@
 
 **[Leer el caso](CASO.md)**: el problema, las decisiones, cómo se midió y qué aprendí, en dos minutos.
 
+**[Ver el vídeo](https://pauumartiiin-bot.github.io/ruta/docs/video.mp4)**: la app en 30 segundos, con subtítulos. La voz está generada con IA y los datos son inventados.
+
+<a href="https://pauumartiiin-bot.github.io/ruta/docs/video.mp4"><img src="docs/video.jpg" width="220" alt="Ver el vídeo de 30 segundos: la pantalla Hoy de Ruta con un botón de reproducir"></a>
+
 | Hoy | Semana | Reparto propuesto | Ruta | Frentes |
 |---|---|---|---|---|
 | ![Pantalla Hoy: cuánto queda para el siguiente bloque y lo que queda de día](docs/hoy.jpg) | ![Semana con turnos, citas y estudio](docs/semana.jpg) | ![Reparto de horas de la semana, con la explicación de cada hueco](docs/reparto.jpg) | ![El plan dibujado como un camino](docs/ruta.jpg) | ![Un bloque por frente, que se llena según lo hecho](docs/frentes.jpg) |

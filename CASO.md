@@ -1,6 +1,6 @@
 # Ruta: qué toca ahora y cuánto tiempo libre tienes de verdad
 
-[Probar la demostración](https://pauumartiiin-bot.github.io/ruta/), sin registro y con datos inventados · [Código y detalles técnicos](README.md)
+[Probar la demostración](https://pauumartiiin-bot.github.io/ruta/), sin registro y con datos inventados · [Vídeo de 30 segundos](https://pauumartiiin-bot.github.io/ruta/docs/video.mp4) · [Código y detalles técnicos](README.md)
 
 ## El problema
 Trabajo y estudio a la vez. Tenía el plan en un sitio, las citas en otro y el turno en la cabeza. El plan pedía unas horas por semana sin saber cuáles existían de verdad.

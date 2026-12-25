@@ -57,7 +57,11 @@ HTML, CSS y JavaScript, sin dependencias ni compilación.
 
 ## Cómo se comprueba
 - **Reglas y servidor:** más de 100 pruebas automáticas con datos inventados. El `Codigo.gs` real se ejecuta sobre una imitación de Google. Se pasan con cada subida en tres zonas horarias, porque varias pruebas fallaban fuera de la hora de España.
-- **IA:** 45 frases escritas con su respuesta esperada. Con la primera versión del prompt acertó 19 de 30; al separar en la petición los días pasados de los futuros, 30 de 30. Después se escribieron 15 frases nuevas sin volver a tocar el prompt: 15 de 15.<br>Esas medidas son de diciembre de 2026, con otros nombres de frentes en el prompt y en las frases. **Con los nombres de esta versión está pendiente repetirlas** (`npm run evaluar`).
+- **IA:** 45 frases escritas con su respuesta esperada, contra el modelo real.
+  - Con la primera versión del prompt acertó 19 de 30. Al separar en la petición los días pasados de los futuros, 30 de 30, y 15 de 15 en frases escritas después.
+  - Al cambiar los dos ejemplos de una sola acción, la primera medida bajó a 42 de 45. Para saber si era el prompt o el azar, se midieron los dos prompts tres veces: el nuevo acertó 131 de 135 y el anterior, 134.
+  - Casi todos los fallos eran el mismo: «el sábado» entendido como el que ya pasó. Lo corrige una regla en el código, no más prompt. Con ella, el prompt actual acierta 135 de 135.
+  - Ese último dato es optimista: la regla se escribió viendo esos fallos y se midió con las mismas frases. Harían falta frases nuevas para confirmarlo.
 - **Accesibilidad:** revisión automática con axe de todas las pantallas, en claro y oscuro, sin fallos en la última pasada. Eso no sustituye a probarla con un lector de pantalla.
 
 ## Límites
@@ -66,7 +70,8 @@ HTML, CSS y JavaScript, sin dependencias ni compilación.
 - No genera turnos rotativos: hay una semana normal y los días distintos se marcan en el calendario con «LABORABLE». Solo cuenta el hueco de después del trabajo, no el de antes.
 - Funciona con la hora de España y en español.
 - Sin conexión enseña la última lectura, pero no guarda cambios.
-- La voz se ha medido con texto escrito, no con audio.
+- La voz se ha medido con texto escrito, no con audio. La IA tarda unos 3 segundos por frase.
+- La IA se equivoca a veces. En la demostración se han dejado sus fallos: un miércoles entiende «dentista a las siete» como las 7:00 (y la app avisa de que lo compruebes), y un sábado no encuentra la matrícula.
 
 ## Probar en el ordenador
 Hace falta Node 22 o posterior.

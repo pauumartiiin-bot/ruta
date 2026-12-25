@@ -79,4 +79,9 @@ Las filas de Tareas y de Hitos **no** están ordenadas por fecha, y hay tareas s
 |---|---|---|---|
 | 23 dic 2026 | Primera versión | 19 de 30 | – |
 | 23 dic 2026 | Días pasados y futuros en listas separadas; «entro» y «salgo» explicados | 30 de 30, dos veces | 15 de 15, dos veces |
-| 24 dic 2026 | Otros nombres de frentes en los ejemplos del prompt y en las frases | Pendiente | Pendiente |
+| 25 dic 2026 | Otros nombres de frentes en los ejemplos del prompt y en las frases | 28 de 30 | 14 de 15 |
+| 25 dic 2026 | El mismo prompt, tres veces más (entre paréntesis, con `corregirDias()`) | 89 de 90 (90) | 42 de 45 (45) |
+
+- Una medida no basta para comparar prompts: el modelo no contesta siempre igual. Medir cada uno tres veces, alternando.
+- `corregirDias()` se escribió viendo los fallos de estas frases. Para confirmarla hacen falta frases nuevas.
+- Unos 3,3 s y 0,0003 $ por frase. El 23 dic era alrededor de 1 s; no se sabe la causa, pero no es el prompt: el anterior tarda lo mismo.

@@ -4,7 +4,8 @@ Web app para el móvil que junta un plan a largo plazo, el turno de trabajo y el
 
 ## Cómo trabajar
 - En español. Explica qué hace cada pieza y por qué, e indica la capa: lógica, IA/prompting, integración, diseño o evaluación.
-- Cambios pequeños y comprobables. No añadir funciones no pedidas: se proponen.
+- Cambios pequeños y comprobables. Haz lo que te pido. Si ves otra mejora, apúntala al final y no la toques.
+- Ejecuta una vez las pruebas de lo que hayas cambiado y la batería completa una vez al final.
 
 ## Reglas que no se negocian
 1. **El código es público y los datos no.** Nada de esto entra en el repositorio: la dirección del servidor, el identificador de la hoja, claves, planes, horarios o eventos reales, ni nombres de empresas o personas. Tampoco en los mensajes de los commits. Los ejemplos y las pruebas usan datos inventados.

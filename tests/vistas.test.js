@@ -1,6 +1,7 @@
 // Casos límite elegidos a propósito. Todos los datos son inventados. Se ejecutan con: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as r from '../reglas.js';
 import { datosDemo } from '../datos_demo.js';
 
@@ -158,4 +159,15 @@ test('las frases de evaluación de la voz están bien escritas', async () => {
   assert.equal(new Set(FRASES.map((f) => f.frase)).size, 30);
   for (const f of FRENTES) assert.ok(r.bolsaDe(datosDemo(HOY).frentes, f), f);
   for (const { frase, espera } of FRASES) for (const k of ['fecha', 'fecha_fin', 'busca_fecha']) if (espera[k]) assert.notEqual(r.aDia(espera[k]), null, frase);
+});
+
+test('al compartir el enlace sale una imagen que existe, con el tamaño que dice', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const og = (n) => html.match(new RegExp(`property="og:${n}" content="([^"]+)"`))?.[1];
+  assert.ok(og('title') && og('description'));
+  assert.ok(og('image').startsWith(og('url')), 'la dirección va completa');
+  const jpg = readFileSync(new URL('../' + og('image').slice(og('url').length), import.meta.url));
+  let i = 2; while (jpg[i + 1] < 0xc0 || jpg[i + 1] > 0xc2) i += 2 + jpg.readUInt16BE(i + 2);
+  assert.deepEqual([jpg.readUInt16BE(i + 7), jpg.readUInt16BE(i + 5)], [+og('image:width'), +og('image:height')]);
+  assert.ok(jpg.length < 300_000, 'pesa poco');
 });
